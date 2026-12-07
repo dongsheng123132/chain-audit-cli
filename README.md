@@ -1,16 +1,30 @@
-# chain-audit-cli · 零签名只读多链对账与可复核证据 CLI
+<p align="center">
+  <img src="./assets/banner.png" alt="chain-audit-cli — Zero-Signing Read-Only Multi-Chain Reconciliation & SHA-256 Evidence CLI" width="100%" />
+</p>
 
-> **零 npm 依赖 · 零私钥/签名能力 · 严格遵守 `unknown ≠ 0` · 面向个人体检、安全审计与正式委托只读协查**
+<p align="center">
+  <a href="https://web3.hequbing.com/"><strong>官网与只读协查咨询 · web3.hequbing.com</strong></a> ·
+  <a href="https://web3.hequbing.com/btc-quantum/"><strong>BTC 量子雷达在线版</strong></a> ·
+  <a href="#english-documentation"><strong>English Docs</strong></a> ·
+  <a href="https://x.com/Bitplus888"><strong>X @Bitplus888</strong></a>
+</p>
+
+# chain-audit-cli · 零签名只读多链对账与 SHA-256 可复核证据 CLI
+
+> **零 npm 依赖 · 零私钥/签名能力 · 严格遵守 `unknown ≠ 0` · 面向个人体检、安全审计与派出所/经侦/司法正式委托只读协查**
 >
-> 官网与技术咨询：[https://web3.hequbing.com](https://web3.hequbing.com) ｜ 配套本地自救工具：[reclaim-wallet-rescue](../reclaim-wallet-rescue)
+> **作者 / 维护者**：贺去病（He Fangsheng，常驻中国广东深圳 · [web3.hequbing.com](https://web3.hequbing.com/)）  
+> **配套 Apache-2.0 开源工具**：[Reclaim Wallet Rescue](https://github.com/dongsheng123132/reclaim-wallet-rescue)（全本地助记词与鬼城链自救）｜ [btc-quantum-radar](https://github.com/dongsheng123132/btc-quantum-radar)（BTC 公钥量子暴露体检）
+
+---
 
 ## 设计初衷
 
-无论个人盘点旧钱包，还是安全团队/司法技术顾问核查链上流向，最常见也最致命的错误有两个：
+无论个人盘点旧钱包，还是安全团队、律师或司法办案单位核查公开链上资金流向，最常见也最致命的错误有两个：
 1. **拿带签名权限的重钱包工具去做只读查账**，无端放大私钥暴露面；
-2. **把 RPC 超时/限流当成余额为 0**，造成漏报与假阴性误判。
+2. **把 RPC 超时/限流静默当成余额为 0**，造成漏报与假阴性误判。
 
-`chain-audit-cli` 整个代码仓**不包含任何助记词派生、私钥解析、交易签名或广播依赖**（甚至会在输入层直接拦截疑似助记词或 64 位裸私钥），只做一件事：**把公开地址或交易哈希变成带区块高度、RPC 数据源与原始响应 SHA-256 校验值的可复核对账报告**。
+`chain-audit-cli` 整个代码仓**不包含任何助记词派生、私钥解析、交易签名或广播依赖**（输入层直接拦截疑似助记词或 64 位裸私钥），只做一件事：**把公开地址或交易哈希变成带区块高度、RPC 数据源与原始响应 SHA-256 校验值的可复核对账报告**。
 
 ## 支持范围
 
@@ -32,10 +46,33 @@ node bin/chain-audit.mjs address 0x000000000000000000000000000000000000dEaD --ch
 node bin/chain-audit.mjs tx <0x_tx_hash> --chain base --json
 ```
 
-## 使用边界、开源协议与商标声明
+---
 
-- **开源协议**：本项目采用 **[Apache License 2.0](./LICENSE)** 发布（含明确的免责、责任限制、专利授权与商标保留条款）。
-- **只读与校验边界**：工具生成的区块高度与原始 RPC 响应 SHA-256 哈希仅用于**数据完整性与可复核校验**；司法或合规场景下的证据采信仍取决于规范的取证与固定流程。
-- **非投资与非法律意见**：本工具输出仅反映采样时刻公开区块链节点返回的客观状态，不构成投资、审计鉴证或法律意见；项目不提供托管、兑换、撮合或交易执行功能。
-- **商标与背书限制**：依据 Apache-2.0 第 6 条，未经作者书面许可，任何第三方不得使用本项目名称、域名或作者标识暗示官方合作或背书。
-- 如需正式只读技术咨询或架构支持，请访问 [https://web3.hequbing.com](https://web3.hequbing.com) 或联系 `hefangsheng@gmail.com`。
+<a id="english-documentation"></a>
+
+## English Documentation
+
+**chain-audit-cli** is a zero-dependency, zero-signing, read-only multi-chain balance and transaction evidence CLI designed for personal wallet audits, security reviews, and formally authorized on-chain technical investigations.
+
+### Hard Architectural Guarantees
+- **Zero Signing / Zero Key Material**: Contains no BIP-39 derivation, private-key parsing, signing, or broadcast libraries. Input validation actively rejects suspected seed phrases and raw 64-hex private keys before making any RPC call.
+- **Strict `unknown ≠ 0`**: RPC timeouts, stale nodes, or HTTP 429 rate limits are explicitly marked `unknown` and never silently coerced to zero balance.
+- **Reproducible SHA-256 Evidence Digests**: Every record captures the exact block/slot height, RPC source URL, and SHA-256 digest of the raw node JSON response for independent verification.
+- **Multi-Chain Coverage**: 11 EVM chains (Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, zkSync Era, Gnosis, Linea, Scroll, Merlin) plus Solana, Sui, and Bitcoin.
+
+### Quick Start (Node 20+, Zero `npm install`)
+```bash
+git clone https://github.com/dongsheng123132/chain-audit-cli.git
+cd chain-audit-cli
+npm test
+node bin/chain-audit.mjs address 0x000000000000000000000000000000000000dEaD --chains ethereum,base,zksync --json
+```
+
+---
+
+## 只读协查对接、使用边界与开源协议 / Advisory & Compliance
+
+- **开源协议 / License**：**[Apache License 2.0](./LICENSE)**（含明确的免责、责任限制、专利授权与商标保留条款）。
+- **只读与校验边界**：工具生成的区块高度与原始 RPC 响应 SHA-256 哈希仅用于数据完整性与可复核校验；司法采信仍取决于规范的取证与固定流程。
+- **三不合规红线**：零托管不碰资金 · 零接触私钥原件 · 零兑换零法币中介。
+- **广东 / 深圳及全国正式委托只读链上技术支持**：面向个人自查、安全团队、律师及凭正式书面委托函对接的派出所/经侦/司法机构，涉案数据全程离线不上云。详情见 **[https://web3.hequbing.com/](https://web3.hequbing.com/)**（微信 `hecare888` ｜ Email `hefangsheng@gmail.com` ｜ X [@Bitplus888](https://x.com/Bitplus888) ｜ Telegram [@dsds8848](https://t.me/dsds8848)）。
